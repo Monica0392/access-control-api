@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: access-control-postgres
+    environment:
+      POSTGRES_DB: conjunto
+      POSTGRES_USER: monicamoncada
+      POSTGRES_PASSWORD: monicamoncada
+    ports:
+      - "5432:5432"
+    volumes:
+      - conjunto_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monicamoncada -d conjunto"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  conjunto_pgdata:

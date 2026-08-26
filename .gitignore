@@ -1,0 +1,17 @@
+.gradle/
+.gradle-home/
+build/
+out/
+bin/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.class
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+.DS_Store
+application-local.yml
+.env
